@@ -1,4 +1,4 @@
-package entity;
+package com.userservice.user.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

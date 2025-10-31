@@ -1,4 +1,4 @@
-package controller;
+package com.userservice.user.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,8 +9,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import entity.User;
-import services.UserService;
+import com.userservice.user.entity.User;
+import com.userservice.user.services.UserService;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
@@ -28,6 +31,14 @@ public class UserController {
         userService.addUser(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
+
+    @GetMapping("/{id}")
+    ResponseEntity<User>getUserById(@PathVariable int id){
+        User user=userService.findUser(id);
+        return ResponseEntity.status(HttpStatus.FOUND).body(user);
+    }
+
+    
 
 
 
